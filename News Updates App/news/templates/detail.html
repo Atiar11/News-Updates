@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}{{ item.title|default:'Article' }} - News App{% endblock %}
+
+{% block content %}
+  <div class="py-3">
+    {% if item %}
+      <div class="mb-3">
+        <a href="/?cat={{ category }}" class="btn btn-outline-light btn-sm">&larr; Back</a>
+      </div>
+      <div class="card news-card">
+        <div class="gn-banner">
+          <img class="gn-badge" src="https://news.google.com/favicon.ico" alt="Google News">
+          <span class="gn-text">Google News</span>
+        </div>
+        <div class="banner" data-banner-url="{{ item.banner|default:'https://via.placeholder.com/800x400?text=No+Image' }}">
+          <div class="tint" data-tint="{{ item.tint|default:'rgba(16,24,40,0.12)' }}"></div>
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">{{ item.title }}</h2>
+          <p class="text-muted">Source: {{ item.source.name|default:'Unknown' }}</p>
+          <p class="card-text">{{ item.description }}</p>
+          <a href="{{ item.url }}" target="_blank" class="read-link">Read original article</a>
+        </div>
+      </div>
+    {% else %}
+      <div class="alert alert-warning" role="alert">
+        Article not found.
+      </div>
+    {% endif %}
+  </div>
+{% endblock %}

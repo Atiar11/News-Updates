@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}News App{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-" crossorigin="anonymous">
+    <style>
+      :root{
+        --bg: #f4f6f8;
+        --card: #ffffff;
+        --muted: #6c757d;
+        --accent: #0d6efd;
+        --link: #0d6efd;
+      }
+      [data-theme="light"]{
+        --bg: #f4f6f8;
+        --card: #ffffff;
+        --muted: #6c757d;
+        --accent: #0d6efd;
+        --link: #0d6efd;
+      }
+      [data-theme="dark"]{
+        --bg: #0b0f14;
+        --card: #0f1720;
+        --muted: #98a0aa;
+        --accent: #ff6b6b;
+        --link: #e6eef6;
+      }
+      html,body { height:100%; }
+      body { background:var(--bg); color:var(--text, #e6eef6); }
+      [data-theme="light"] body { --text: #212529; }
+      .container { max-width:1150px; }
+      .news-card { background:var(--card); border:1px solid rgba(0,0,0,0.04); color: inherit; position:relative; overflow:hidden; border-radius:8px; box-shadow:0 6px 18px rgba(16,24,40,0.06); }
+      .news-card .banner { position:relative; height:140px; background-size:cover; background-position:center; border-bottom:1px solid rgba(0,0,0,0.04); background-color:#e9eef3; }
+      .news-card .banner .tint { position:absolute; inset:0; pointer-events:none; }
+      .card-body { padding:20px; background:transparent; }
+      .card-title a { color:var(--link); text-decoration:underline; font-weight:700; font-size:18px; }
+      .card-text { color:var(--muted); margin-top:8px; }
+      .read-link { color:var(--link); text-decoration:underline; }
+      .category-bar { display:inline-flex; gap:10px; flex-wrap:wrap; justify-content:center; }
+      .category-bar .btn { background:transparent; border:1px solid rgba(0,0,0,0.08); color:var(--muted); padding:6px 10px; font-size:14px; border-radius:6px; }
+      [data-theme="dark"] .category-bar .btn { border-color:rgba(255,255,255,0.06); color:#cfd8df; }
+      .category-bar .btn[aria-current="page"] { border-color:#7bd389; color:#2b7a3a; }
+      .hero { background:#eef3f6; padding:30px 16px; border-radius:8px; margin-bottom:22px; text-align:center; }
+      [data-theme="dark"] .hero { background: #0f1720; }
+      .hero h1 { margin:0; font-weight:800; letter-spacing:2px; font-size:36px; color:var(--link); }
+      .hero .category-row { margin-top:12px; }
+      .truncate { overflow:hidden; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; }
+      .navbar-dark .navbar-brand { color:#fff; font-weight:600; }
+      nav.navbar { background: var(--card) !important; }
+      [data-theme="light"] nav.navbar { background: #ffffff !important; }
+      .btn-outline-light { color:#e6eef6; border-color:rgba(255,255,255,0.12); }
+      .btn-accent { background: var(--accent); color:#111; border:none; }
+      .stretched-link::after { z-index:2; }
+      /* Google News small banner above each article */
+      .gn-banner { display:flex; align-items:center; gap:8px; padding:8px 12px; background:transparent; }
+      .gn-banner .gn-badge { width:20px; height:20px; display:inline-block; object-fit:contain; }
+      .gn-banner .gn-text { font-size:13px; color:var(--muted); font-weight:600; }
+    </style>
+    {% block extra_head %}{% endblock %}
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-light">
+      <div class="container">
+        <a class="navbar-brand" href="/">News App</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="nav">
+          <form class="ms-auto d-flex" action="/" method="get">
+            <input class="form-control me-2" name="q" type="search" placeholder="Search headlines" aria-label="Search">
+            {% if category %}<input type="hidden" name="cat" value="{{ category }}">{% endif %}
+            <button class="btn btn-outline-light" type="submit">Search</button>
+          </form>
+          <button id="theme-toggle" class="btn btn-outline-light ms-2" title="Toggle theme">🌗</button>
+        </div>
+      </div>
+    </nav>
+
+    <main class="container py-4">
+      {% block content %}{% endblock %}
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="" crossorigin="anonymous"></script>
+    <script>
+      // theme toggle using data-theme attribute on body
+      (function(){
+        const btn=document.getElementById('theme-toggle');
+        const updateIcon=theme=>{btn.textContent=theme==='light'?'🌞':'🌜';};
+        const saved=localStorage.getItem('theme');
+        if(saved){
+            document.body.dataset.theme=saved;
+            updateIcon(saved);
+        }
+        btn.addEventListener('click',()=>{
+          const theme=document.body.dataset.theme==='light'?'dark':'light';
+          document.body.dataset.theme=theme;
+          localStorage.setItem('theme',theme);
+          updateIcon(theme);
+        });
+      })();
+    </script>
+    {% block extra_js %}{% endblock %}
+  </body>
+</html>
